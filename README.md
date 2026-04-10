@@ -41,6 +41,16 @@ MSA와 DDD(Domain-Driven Design), 그리고 쿠버네티스를 학습하고 실�
 
 <br>
 
+# traveladvisor 분석
+
+- **아키텍처 관점**: Booking, Payment, Member, Inventory(Hotel/Flight/Car) 도메인을 서비스 단위로 분리해 확장성과 장애 격리에 유리한 구조입니다.
+- **트랜잭션 관점**: 분산 환경에서 데이터 일관성을 위해 Saga + Outbox + CDC 패턴을 조합해 최종 일관성을 확보하도록 설계되어 있습니다.
+- **운영 관점**: Gateway, Keycloak, Config, Observability 스택(Actuator/Micrometer/Loki/Tempo/Grafana)으로 운영 표준 구성이 갖춰져 있습니다.
+- **강점**: 도메인 분리, 장애 격리, 관측 가능성(메트릭/로그/트레이싱) 측면에서 학습 및 확장 기반이 명확합니다.
+- **보완 포인트**: 서비스/인프라 구성이 많아 로컬 실행 난이도가 높으므로, 실행 시나리오별(로컬/쿠버네티스/CI) 최소 실행 조합 가이드 고도화가 중요합니다.
+
+<br>
+
 # MVP 구현 목표
 
 ## 1) MVP ver.1
